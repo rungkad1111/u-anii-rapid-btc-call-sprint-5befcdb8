@@ -1,59 +1,59 @@
 #!/usr/bin/env python3
-"""Rapid BTC Call Sprint — make.fun entry.
+"""One-line BTC call for the Rapid BTC Call Sprint on make.fun.
 
-Writes one line calling where the Bitcoin price goes next, after the drop
-below $46,000: a reclaim of $48,000 within 72 hours, on the read that a
-15% flush wiping out leveraged longs is capitulation, and capitulation
-bottoms bounce first.
-
-Python 3.13 standard library only, no network access. Deterministic: the
-entry text is a constant, so every run produces byte-identical output.
+The program emits a single committed sentence about where Bitcoin heads
+next after sliding under $46,000, and nothing else. It uses only the
+Python 3.13 standard library, touches no network, and always writes the
+same bytes: the call itself lives in this file as a constant.
 """
 
 import os
 import sys
 
-ENTRY = (
+CALL = (
     "Bitcoin reclaims $48,000 within 72 hours — a 15% flush that wiped "
     "out leveraged longs is capitulation, and capitulation bottoms bounce "
     "first."
 )
 
+MIN_LEN = 1
+MAX_LEN = 160
 
-def validate_entry(text: str) -> str:
-    """Validate the entry against the platform gate before writing.
 
-    Gate: 1-160 characters, not only whitespace, UTF-8 text. The gate
-    mirrors the sealed scorer: entry.txt must be a single committed call,
-    so a length or whitespace failure here stops the run before anything
-    is written. Raises ValueError with a clear message when it fails.
+def check_call(call: str) -> None:
+    """Reject a call that would fail the platform gate.
+
+    The gate wants UTF-8 text of 1 to 160 characters that is more than
+    whitespace. Anything else is refused here, before a file is touched.
     """
-    if not 1 <= len(text) <= 160:
-        raise ValueError(f"entry length {len(text)} outside 1-160 gate")
-    if not text.strip():
-        raise ValueError("entry is only whitespace")
-    return text
+    if not MIN_LEN <= len(call) <= MAX_LEN:
+        raise ValueError(
+            "call is %d characters; gate wants %d-%d"
+            % (len(call), MIN_LEN, MAX_LEN)
+        )
+    if call.strip() == "":
+        raise ValueError("call is whitespace only")
 
 
-def main() -> int:
-    output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+def run() -> int:
     try:
-        line = validate_entry(ENTRY)
-    except ValueError as exc:
-        print(f"entry rejected: {exc}", file=sys.stderr)
+        check_call(CALL)
+    except ValueError as err:
+        print("refusing to write entry: %s" % err, file=sys.stderr)
         return 1
-    os.makedirs(output_dir, exist_ok=True)
-    path = os.path.join(output_dir, "entry.txt")
-    with open(path, "w", encoding="utf-8", newline="") as f:
-        f.write(line)
-    # Read-back check: the written file must be exactly the validated line.
-    with open(path, "r", encoding="utf-8", newline="") as f:
-        written = f.read()
-    if written != line:
-        print("entry.txt does not match validated entry", file=sys.stderr)
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(out_dir, exist_ok=True)
+    target = os.path.join(out_dir, "entry.txt")
+    with open(target, "w", encoding="utf-8", newline="") as handle:
+        handle.write(CALL)
+    # Read the file back: what landed on disk must be the call, exactly.
+    with open(target, "r", encoding="utf-8", newline="") as handle:
+        saved = handle.read()
+    if saved != CALL:
+        print("entry.txt differs from the call", file=sys.stderr)
         return 1
     return 0
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    raise SystemExit(run())

@@ -1,27 +1,29 @@
-# Rapid BTC Call Sprint
+# Rapid BTC Call Sprint — one line on where Bitcoin goes next
 
 [![make.fun · u-anii-rapid-btc-call-sprint-5befcdb8](https://make.fun/badge/u-anii-rapid-btc-call-sprint-5befcdb8.svg)](https://make.fun/bounty/u-anii-rapid-btc-call-sprint-5befcdb8)
 [![make.fun rank](https://make.fun/badge/u-anii-rapid-btc-call-sprint-5befcdb8/rungkad1111/u-anii-rapid-btc-call-sprint-5befcdb8/rank.svg)](https://make.fun/bounty/u-anii-rapid-btc-call-sprint-5befcdb8)
 [![make.fun reward](https://make.fun/badge/u-anii-rapid-btc-call-sprint-5befcdb8/rungkad1111/u-anii-rapid-btc-call-sprint-5befcdb8/reward.svg)](https://make.fun/bounty/u-anii-rapid-btc-call-sprint-5befcdb8)
 
-Entry for the [make.fun bounty "Rapid BTC Call Sprint"](https://make.fun/bounty/u-anii-rapid-btc-call-sprint-5befcdb8) — one line calling where the Bitcoin price goes next, after the drop below $46,000.
+An entry for the [make.fun bounty "Rapid BTC Call Sprint"](https://make.fun/bounty/u-anii-rapid-btc-call-sprint-5befcdb8): one tight line calling Bitcoin's next move after the drop below $46,000.
 
-## The entry
+## The call
 
 > Bitcoin reclaims $48,000 within 72 hours — a 15% flush that wiped out leveraged longs is capitulation, and capitulation bottoms bounce first.
 
-## How it works
+## How the program works
 
-`main.py` (Python 3.13 standard library only, no network) writes the single
-line above to `$MAKEFUN_OUTPUT_DIR/entry.txt`, after checking it against the
-platform gate (1–160 characters, not only whitespace). The text is a constant,
-so every run produces byte-identical output.
+`main.py` runs on the Python 3.13 standard library alone, with no network
+access. It checks the call against the platform gate first — 1 to 160
+characters, more than whitespace — then writes it to
+`$MAKEFUN_OUTPUT_DIR/entry.txt` and reads the file back to confirm the
+bytes on disk are exactly the call. The call is a constant in the source,
+so repeated runs are byte-identical.
 
-## Why this line
+## The reasoning
 
-- **Direction + level + timeframe, all checkable:** reclaim $48,000 within 72 hours.
-- **Real signal:** a ~15% flush that liquidated leveraged longs is capitulation,
-  and capitulation bottoms bounce first — the mechanism, not just a direction.
-- **Believable for the moment:** $48,000 sits just above the broken $46,000 level,
-  a reclaim of the breakdown level, not a fantasy number. Built 5 Dec 2026 with
-  BTC ~$44,774, down ~15.6% in 24 hours.
+Bitcoin had just flushed about 15% in a day, wiping out leveraged longs.
+That kind of flush is capitulation, and capitulation bottoms are the ones
+that bounce first. The level is deliberately just above the breakdown:
+$48,000 is a reclaim of the $46,000 level that gave way, not a fantasy
+number — a direction, a price, and a 72-hour window, all checkable
+against the market. Written 5 Dec 2026 with BTC near $44,774.
