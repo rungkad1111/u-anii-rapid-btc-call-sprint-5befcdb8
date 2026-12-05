@@ -23,8 +23,10 @@ ENTRY = (
 def validate_entry(text: str) -> str:
     """Validate the entry against the platform gate before writing.
 
-    Gate: 1-160 characters, not only whitespace, UTF-8 text.
-    Raises ValueError with a clear message when the gate fails.
+    Gate: 1-160 characters, not only whitespace, UTF-8 text. The gate
+    mirrors the sealed scorer: entry.txt must be a single committed call,
+    so a length or whitespace failure here stops the run before anything
+    is written. Raises ValueError with a clear message when it fails.
     """
     if not 1 <= len(text) <= 160:
         raise ValueError(f"entry length {len(text)} outside 1-160 gate")
